@@ -266,7 +266,7 @@ const pickEffort = async ($: EngineInterface): Promise<string | null> => {
     focus: true,
     closeOnEscape: true,
     holdToasts: true,
-    rows: 11,
+    rows: 14,
     wait: true,
   })
 
@@ -437,12 +437,15 @@ export const register: Register = on => {
     return result
   })
 
-  // Up and down walk the list by themselves; left and right are the old habit.
+  // All four arrows walk the list. Left to the engine, up and down scroll a pane
+  // that is too short for its content instead.
   on('ui.key', { component: 'Pane', requestId: PANE }, async ($, e, next) => {
-    if (e.key !== 'left' && e.key !== 'right') return next(e)
+    const step = { up: -1, left: -1, down: 1, right: 1 }[e.key]
+
+    if (step === undefined) return next(e)
     const names = [...Object.keys(LEVELS), CLASSIC]
     const at = names.indexOf((await $.state.get(MENU)).value ?? 'medium')
-    const to = names[at + (e.key === 'right' ? 1 : -1)]
+    const to = names[at + step]
 
     if (to !== undefined) {
       await $.state.set(MENU, to)
