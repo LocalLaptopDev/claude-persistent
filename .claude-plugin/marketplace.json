@@ -1,0 +1,5 @@
+{
+  "name": "persistent-mode",
+  "owner": { "name": "Jacob" },
+  "plugins": [{ "name": "persistent", "source": "./" }]
+}

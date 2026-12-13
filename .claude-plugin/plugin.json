@@ -1,0 +1,10 @@
+{
+  "name": "persistent",
+  "version": "0.1.0",
+  "description": "Persistent mode: Claude keeps improving its own work in a loop until the time you gave it runs out",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "Jacob"
+  },
+  "license": "MIT"
+}
