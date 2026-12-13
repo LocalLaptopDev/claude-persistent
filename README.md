@@ -20,11 +20,11 @@ This was made and tested on version 2.1.346.
 
 **2. Install persistent mode.** In your normal terminal, run:
 
-    claude plugin install persistent --marketplace jacobwhitinger89-source/claude-persistent
+    claude plugin install persistent --marketplace LocalLaptopDev/claude-persistent
 
 Or inside Claude Code, where you answer `y` and then press Enter:
 
-    /plugin install persistent --marketplace jacobwhitinger89-source/claude-persistent
+    /plugin install persistent --marketplace LocalLaptopDev/claude-persistent
 
 **3. Open a new Claude Code session** in your project folder:
 
